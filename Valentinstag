@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Für dich 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ff5fa2, #ff9acb);
+      overflow: hidden;
+      text-align: center;
+      color: white;
+    }
+
+    .container {
+      margin-top: 60px;
+      background: rgba(255,255,255,0.15);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+      backdrop-filter: blur(8px);
+    }
+
+    input {
+      padding: 12px;
+      width: 80%;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      border-radius: 25px;
+      border: none;
+      background: #ff2e88;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ff0f75;
+    }
+
+    #message {
+      display: none;
+      font-size: 26px;
+      margin-top: 20px;
+    }
+
+    #error {
+      display: none;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    .countdown {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    /* Herz Animation */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>💗 Eine kleine Frage 💗</h2>
+
+  <div class="countdown" id="countdown"></div>
+
+  <p>📅 Wann sind wir zusammen gekommen?</p>
+  <input id="answer" placeholder="TT.MM.JJJJ">
+
+  <br>
+  <button onclick="check()">Weiter 💕</button>
+
+  <div id="message">
+    💖 Willst du mein Valentinstags-Date sein? 💖
+  </div>
+
+  <div id="error">
+    Fast 😏 Versuch’s nochmal!
+  </div>
+</div>
+
+<script>
+/* Richtige Antwort */
+const correct = "3.8.2025";
+
+/* Antwort prüfen */
+function check() {
+  const val = document.getElementById("answer").value.trim();
+  if (val === correct) {
+    document.getElementById("message").style.display = "block";
+    document.getElementById("error").style.display = "none";
+  } else {
+    document.getElementById("error").style.display = "block";
+    document.getElementById("message").style.display = "none";
+  }
+}
+
+/* Countdown */
+const countdownEl = document.getElementById("countdown");
+const valentinesDay = new Date(new Date().getFullYear(), 1, 14);
+
+function updateCountdown() {
+  const now = new Date();
+  if (now > valentinesDay) {
+    valentinesDay.setFullYear(valentinesDay.getFullYear() + 1);
+  }
+  const diff = valentinesDay - now;
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+  countdownEl.innerHTML =
+    `⏳ Noch ${days} Tage ${hours} Std ${minutes} Min bis Valentinstag 💘`;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+/* Herzen erzeugen */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>g
